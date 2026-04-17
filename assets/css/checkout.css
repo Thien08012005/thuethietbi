@@ -1,0 +1,274 @@
+/* ===========================
+   Body & Wrapper
+=========================== */
+body {
+  background: linear-gradient(120deg, #d6f5f8 0%, #b6e0e4 100%);
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.checkout-wrapper {
+  max-width: 950px;
+  margin: 44px auto;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 28px rgba(53, 196, 210, 0.09);
+  padding: 40px;
+}
+
+/* ===========================
+   Title
+=========================== */
+.checkout-title {
+  text-align: center;
+  font-size: 2.7rem;
+  color: #20b2aa;
+  font-weight: 800;
+  margin-bottom: 32px;
+  letter-spacing: 1px;
+}
+
+/* ===========================
+   Shipping Info
+=========================== */
+.shipping-info {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+
+.shipping-info input[type="text"] {
+  flex: 1 1 240px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1.2px solid #aee2e6;
+  font-size: 1.13rem;
+  margin-bottom: 7px;
+  background: #f6fefe;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.shipping-info input[type="text"]:focus {
+  border-color: #23b1a5;
+  box-shadow: 0 0 5px #23b1a5aa;
+}
+
+.shipping-info input[name="dia_chi"] {
+  flex-basis: 100%;
+}
+
+/* ===========================
+   Checkout Main (Products + Payment)
+=========================== */
+.checkout-main {
+  display: flex;
+  gap: 34px;
+  flex-wrap: wrap;
+}
+
+/* Products Section */
+.checkout-products {
+  flex: 1 1 350px;
+  min-width: 285px;
+}
+
+.checkout-product {
+  background: #eafffa;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  padding: 18px 24px;
+  margin-bottom: 12px;
+  gap: 22px;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.checkout-product:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.checkout-product img {
+  width: 80px;
+  height: 80px;
+  border-radius: 13px;
+  object-fit: cover;
+  box-shadow: 0 2px 7px #0001;
+  background: #fff;
+}
+
+.product-info {
+  flex: 1;
+}
+
+.product-name {
+  font-size: 1.21rem;
+  font-weight: 700;
+  color: #1a6160;
+  margin-bottom: 7px;
+}
+
+.product-qty,
+.product-price {
+  font-size: 1.02rem;
+  color: #444;
+}
+
+.checkout-total {
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #23b1a5;
+  padding-top: 11px;
+}
+
+/* Payment Method Section */
+.checkout-method {
+  flex: 1 1 260px;
+  background: #f6fefe;
+  border-radius: 15px;
+  box-shadow: 0 2px 12px #22929210;
+  padding: 28px;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: fit-content;
+}
+
+.method-label {
+  font-size: 1.2rem;
+  color: #229292;
+  font-weight: 700;
+  margin-bottom: 17px;
+  display: block;
+}
+
+.payment-method-group {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.payment-radio {
+  font-size: 1.08rem;
+  color: #174d4a;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.payment-radio input[type="radio"] {
+  accent-color: #20b2aa;
+  width: 20px;
+  height: 20px;
+}
+
+/* ===========================
+   Checkout Button
+=========================== */
+.checkout-btn-group {
+  text-align: center;
+}
+
+.checkout-btn {
+  background: #20b2aa;
+  color: #fff;
+  font-size: 1.22rem;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 38px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+  box-shadow: 0 2px 9px #20b2aa25;
+}
+
+.checkout-btn:hover {
+  background: #229292;
+  box-shadow: 0 4px 12px #20b2aa40;
+}
+
+/* ===========================
+   Success Modal
+=========================== */
+.success-modal {
+  position: fixed;
+  z-index: 3000;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-modal .modal-content {
+  background: #fff;
+  border-radius: 17px;
+  padding: 38px 32px 28px;
+  text-align: center;
+  box-shadow: 0 8px 40px #20b2aa55;
+}
+
+.success-modal h2 {
+  color: #23b1a5;
+}
+
+.modal-actions {
+  margin-top: 28px;
+}
+
+.modal-actions a {
+  margin: 0 12px;
+  padding: 13px 26px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  background: #20b2aa;
+  color: #fff;
+  transition: background 0.2s;
+}
+
+.modal-actions a.btn-home {
+  background: #23b1a5;
+}
+.modal-actions a.btn-history {
+  background: #22866e;
+}
+.modal-actions a:hover {
+  background: #137d77;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+@media (max-width: 900px) {
+  .checkout-main {
+    flex-direction: column;
+    gap: 22px;
+  }
+  .checkout-method,
+  .checkout-products {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .checkout-wrapper {
+    padding: 10px 2vw;
+  }
+}

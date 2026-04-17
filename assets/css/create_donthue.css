@@ -1,0 +1,121 @@
+/* ======= Đơn Thuê Section ======= */
+.create-don-wrapper {
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 0 20px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+.create-don-wrapper:hover {
+  transform: translateY(-4px);
+}
+
+/* Header */
+.create-don-header {
+  background: #34c9a5;
+  color: #fff;
+  padding: 20px 30px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Form Section */
+.create-don-form {
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Input Fields */
+.create-don-form label {
+  font-weight: 500;
+  color: #222;
+  margin-bottom: 6px;
+}
+.create-don-form input[type="text"],
+.create-don-form input[type="number"],
+.create-don-form input[type="email"],
+.create-don-form select,
+.create-don-form textarea {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 1rem;
+  transition:
+    border 0.2s,
+    box-shadow 0.2s;
+}
+.create-don-form input:focus,
+.create-don-form select:focus,
+.create-don-form textarea:focus {
+  border-color: #34c9a5;
+  box-shadow: 0 0 6px rgba(52, 201, 165, 0.3);
+  outline: none;
+}
+
+/* Button */
+.create-don-form .btn-submit {
+  background: #34c9a5;
+  color: #fff;
+  padding: 12px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.create-don-form .btn-submit:hover {
+  background: #28a485;
+  transform: translateY(-2px);
+}
+
+/* Card info preview */
+.don-card {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  background: #f9f9f9;
+  align-items: center;
+}
+.don-card img {
+  width: 100px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.don-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.don-card-info .name {
+  font-weight: 600;
+  color: #eb4798;
+}
+.don-card-info .price {
+  color: #34c9a5;
+  font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .don-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .don-card img {
+    width: 100%;
+    height: auto;
+  }
+}

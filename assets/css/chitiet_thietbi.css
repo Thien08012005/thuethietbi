@@ -1,0 +1,48 @@
+/* Thông tin chi tiết thiết bị */
+.detail-wrapper {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+}
+
+.detail-wrapper img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.detail-wrapper h2 {
+  font-size: 1.9rem;
+  color: #34c9a5;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.detail-wrapper p {
+  font-size: 1.1rem;
+  color: #444;
+  margin-bottom: 12px;
+}
+
+/* Button thao tác */
+.action-btns a,
+.back a {
+  padding: 10px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #fff;
+  background-color: #f56c93;
+  font-weight: bold;
+  margin-right: 12px;
+  transition: background-color 0.3s ease;
+  display: inline-block;
+}
+.action-btns a:hover,
+.back a:hover {
+  background-color: #e07b00;
+}

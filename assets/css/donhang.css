@@ -1,0 +1,140 @@
+/* ======= Don Hang Section Styling ======= */
+.don-thue-wrapper {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* Thông báo */
+.message {
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+.message.success {
+  background: #d4edda;
+  color: #155724;
+}
+.message.error {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Card đơn thuê */
+.order-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+  transition: transform 0.2s;
+}
+.order-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Header đơn */
+.order-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #ddd;
+  gap: 10px;
+}
+.order-header div {
+  font-size: 1rem;
+  color: #333;
+}
+
+/* Nút hủy */
+.btn-cancel {
+  background: #eb4798;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-cancel:hover {
+  background: #c03570;
+}
+
+/* Chi tiết các thiết bị trong đơn */
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px 25px;
+}
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #fefefe;
+  padding: 12px 15px;
+  border-radius: 12px;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.05);
+}
+.order-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+.item-info div {
+  font-size: 0.95rem;
+  color: #333;
+}
+.item-info div:nth-child(1) {
+  font-weight: 600;
+  color: #eb4798;
+}
+
+/* Liên kết thuê ngay khi chưa có đơn */
+.btn-primary {
+  display: inline-block;
+  padding: 12px 25px;
+  background: #34c9a5;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.btn-primary:hover {
+  background: #28a485;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .order-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .order-items {
+    padding: 15px 12px;
+  }
+  .order-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .order-item img {
+    width: 100%;
+    max-width: 140px;
+    height: auto;
+    margin-bottom: 8px;
+  }
+  .item-info div {
+    font-size: 0.9rem;
+  }
+}

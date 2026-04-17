@@ -1,0 +1,120 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f5f9fc;
+  margin: 0;
+  padding: 0;
+}
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.dashboard-title {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.dashboard-subtitle {
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.stat-box {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.stat-box i {
+  font-size: 32px;
+  color: #00a9a5;
+  margin-bottom: 10px;
+}
+
+.stat-number {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #007bff;
+}
+
+.stat-label {
+  font-size: 16px;
+  color: #666;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.menu-item {
+  background: #e3f2fd;
+  padding: 16px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.menu-item a {
+  text-decoration: none;
+  color: #0056b3;
+  display: block;
+}
+
+.menu-item:hover {
+  background: #bbdefb;
+}
+/* Thêm icon cho từng mục */
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .quan_ly {
+    padding: 20px 15px;
+  }
+
+  .quan_ly h1 {
+    font-size: 2.5rem;
+  }
+
+  .quan_ly > span {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+  }
+
+  .muc_luc {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .muc_luc_item a {
+    padding: 30px 25px;
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .quan_ly h1 {
+    font-size: 2rem;
+  }
+
+  .muc_luc_item a {
+    padding: 25px 20px;
+    font-size: 1.1rem;
+  }
+}
