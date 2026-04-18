@@ -3,6 +3,9 @@ ob_start();
 session_start();
 include "../includes/db_connect.php";
 
+// THIẾT YẾU: Đảm bảo PHP đọc được các trạng thái tiếng Việt có dấu từ database
+$conn->set_charset("utf8mb4");
+
 /**
  * 🔐 BẢO MẬT: KIỂM TRA QUYỀN ADMIN
  */
@@ -24,7 +27,7 @@ $totalCustomers = $conn->query("SELECT COUNT(*) as count FROM nguoidung WHERE LO
 $res_month = $conn->query("SELECT SUM(tongTien) AS revenue_month FROM donthue WHERE MONTH(ngayThue) = MONTH(NOW()) AND YEAR(ngayThue) = YEAR(NOW()) AND trang_thai != 'Đã hủy'");
 $revenue_month = $res_month->fetch_assoc()['revenue_month'] ?? 0;
 
-// --- 2. DỮ LIỆU BIỂU ĐỒ DOANH THU ---
+// --- 2. DỮ LIỆU BIỂU ĐỒ DOANH THU (6 THÁNG GẦN NHẤT) ---
 $query_revenue = "SELECT DATE_FORMAT(ngayThue, '%m/%Y') AS month_label, SUM(tongTien) AS monthly_revenue 
                   FROM donthue WHERE ngayThue >= DATE_SUB(CURDATE(), INTERVAL 5 MONTH) 
                   AND trang_thai != 'Đã hủy' GROUP BY month_label ORDER BY MIN(ngayThue) ASC";
@@ -35,11 +38,16 @@ while ($row = $result_revenue->fetch_assoc()) {
     $revenue_values[] = (float) $row['monthly_revenue'];
 }
 
-// --- 3. TRẠNG THÁI KHO ---
-$totalDevicesAvailable = $conn->query("SELECT COUNT(*) as count FROM thietbi WHERE tinh_trang LIKE '%Co san%' OR tinh_trang LIKE '%Sẵn%'")->fetch_assoc()['count'] ?? 0;
-$totalDevicesRented = $conn->query("SELECT COUNT(*) as count FROM thietbi WHERE tinh_trang LIKE '%Dang cho thue%' OR tinh_trang LIKE '%Đang%'")->fetch_assoc()['count'] ?? 0;
+// --- 3. TRẠNG THÁI KHO (SỬA LỖI HIỂN THỊ "ĐANG THUÊ") ---
+// Bước A: Đếm số thiết bị "Sẵn sàng" (Sử dụng LIKE để bao quát các trường hợp dấu)
+$sqlAvailable = "SELECT COUNT(*) as count FROM thietbi WHERE tinh_trang LIKE '%Sẵn%' OR tinh_trang LIKE '%San%' OR tinh_trang LIKE '%Available%'";
+$totalDevicesAvailable = $conn->query($sqlAvailable)->fetch_assoc()['count'] ?? 0;
 
-// --- 4. ĐƠN HÀNG MỚI NHẤT ---
+// Bước B: Tính toán số thiết bị Đang thuê bằng phép tính trừ (Tổng - Sẵn sàng)
+// Cách này giúp "Đang thuê" không bao giờ bị 0 nếu thực tế máy không ở kho.
+$totalDevicesRented = max(0, $totalDevices - $totalDevicesAvailable);
+
+// --- 4. DANH SÁCH ĐƠN HÀNG MỚI NHẤT ---
 $recent_rentals = $conn->query("SELECT dt.*, tb.ten_thietbi, nd.ho_ten as ten_khach_hang 
                                 FROM donthue dt LEFT JOIN thietbi tb ON dt.thietbi_id = tb.id 
                                 LEFT JOIN nguoidung nd ON dt.maNguoiDung = nd.id 
@@ -58,23 +66,15 @@ $recent_rentals = $conn->query("SELECT dt.*, tb.ten_thietbi, nd.ho_ten as ten_kh
 
     body { background-color: var(--bg-body); font-family: 'Inter', sans-serif; }
 
-    /* Glassmorphism Stat Cards */
     .stat-card {
-        border-radius: 20px;
-        border: none;
-        padding: 1.5rem;
-        color: white;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border-radius: 20px; border: none; padding: 1.5rem; color: white;
+        position: relative; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease;
     }
-    .stat-card:hover { transform: scale(1.03); }
+    .stat-card:hover { transform: translateY(-5px); }
     .stat-card .icon-box {
-        width: 50px; height: 50px;
-        background: rgba(255, 255, 255, 0.2);
-        backdrop-filter: blur(5px);
-        border-radius: 12px;
+        width: 50px; height: 50px; background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(5px); border-radius: 12px;
         display: flex; align-items: center; justify-content: center;
         font-size: 1.5rem; margin-bottom: 1rem;
     }
@@ -83,51 +83,24 @@ $recent_rentals = $conn->query("SELECT dt.*, tb.ten_thietbi, nd.ho_ten as ten_kh
         font-size: 8rem; opacity: 0.1; transform: rotate(-15deg);
     }
 
-    /* Card Customization */
     .card-panel {
-        background: var(--surface);
-        border-radius: 24px;
-        border: none;
-        padding: 1.8rem;
-        box-shadow: 0 4px 24px rgba(62, 73, 84, 0.05);
-        height: 100%;
+        background: var(--surface); border-radius: 24px; border: none;
+        padding: 1.8rem; box-shadow: 0 4px 24px rgba(62, 73, 84, 0.05); height: 100%;
     }
 
-    /* Table Styling */
     .table-modern thead th {
-        background: #f1f4f9;
-        border: none;
-        color: #4e5e7a;
-        font-weight: 700;
-        text-transform: uppercase;
-        font-size: 0.75rem;
-        padding: 15px;
-        letter-spacing: 0.5px;
+        background: #f1f4f9; color: #4e5e7a; font-weight: 700;
+        text-transform: uppercase; font-size: 0.75rem; padding: 15px;
     }
-    .table-modern tbody td {
-        padding: 18px 15px;
-        border-bottom: 1px solid #f1f4f9;
-        color: #2c3e50;
-        font-weight: 500;
-    }
-    .table-modern tr:last-child td { border-bottom: none; }
+    .table-modern tbody td { padding: 18px 15px; border-bottom: 1px solid #f1f4f9; font-weight: 500; }
     
-    .status-badge {
-        padding: 8px 14px;
-        border-radius: 10px;
-        font-size: 0.8rem;
-        font-weight: 700;
-    }
-
-    /* Scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-thumb { background: #d1d9e6; border-radius: 10px; }
+    .status-badge { padding: 8px 14px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; }
 </style>
 
 <div class="container-fluid py-4 px-md-4">
     <div class="row mb-5">
         <div class="col-lg-8">
-            <h2 class="fw-black text-dark mb-1" style="letter-spacing: -1px;">Hệ Thống Quản Trị</h2>
+            <h2 class="fw-bold text-dark mb-1">Hệ Thống Quản Trị</h2>
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-0">
                     <li class="breadcrumb-item"><a href="#" class="text-decoration-none fw-bold">Admin</a></li>
@@ -150,7 +123,7 @@ $recent_rentals = $conn->query("SELECT dt.*, tb.ten_thietbi, nd.ho_ten as ten_kh
             <div class="stat-card" style="background: var(--primary-gradient);">
                 <div class="icon-box"><i class="fas fa-shopping-basket"></i></div>
                 <div class="small fw-bold opacity-75">TỔNG ĐƠN THUÊ</div>
-                <h3 class="fw-black mt-1 mb-0"><?= number_format($totalRentals) ?></h3>
+                <h3 class="fw-bold mt-1 mb-0"><?= number_format($totalRentals) ?></h3>
                 <i class="fas fa-shopping-basket bg-decoration"></i>
             </div>
         </div>
@@ -158,7 +131,7 @@ $recent_rentals = $conn->query("SELECT dt.*, tb.ten_thietbi, nd.ho_ten as ten_kh
             <div class="stat-card" style="background: var(--success-gradient);">
                 <div class="icon-box"><i class="fas fa-coins"></i></div>
                 <div class="small fw-bold opacity-75">DOANH THU THÁNG</div>
-                <h3 class="fw-black mt-1 mb-0"><?= number_format($revenue_month) ?>₫</h3>
+                <h3 class="fw-bold mt-1 mb-0"><?= number_format($revenue_month) ?>₫</h3>
                 <i class="fas fa-coins bg-decoration"></i>
             </div>
         </div>
@@ -166,7 +139,7 @@ $recent_rentals = $conn->query("SELECT dt.*, tb.ten_thietbi, nd.ho_ten as ten_kh
             <div class="stat-card" style="background: var(--info-gradient);">
                 <div class="icon-box"><i class="fas fa-microchip"></i></div>
                 <div class="small fw-bold opacity-75">KHO THIẾT BỊ</div>
-                <h3 class="fw-black mt-1 mb-0"><?= number_format($totalDevices) ?></h3>
+                <h3 class="fw-bold mt-1 mb-0"><?= number_format($totalDevices) ?></h3>
                 <i class="fas fa-microchip bg-decoration"></i>
             </div>
         </div>
@@ -174,7 +147,7 @@ $recent_rentals = $conn->query("SELECT dt.*, tb.ten_thietbi, nd.ho_ten as ten_kh
             <div class="stat-card" style="background: var(--warning-gradient);">
                 <div class="icon-box"><i class="fas fa-user-check"></i></div>
                 <div class="small fw-bold opacity-75">KHÁCH HÀNG</div>
-                <h3 class="fw-black mt-1 mb-0"><?= number_format($totalCustomers) ?></h3>
+                <h3 class="fw-bold mt-1 mb-0"><?= number_format($totalCustomers) ?></h3>
                 <i class="fas fa-user-check bg-decoration"></i>
             </div>
         </div>
@@ -184,7 +157,7 @@ $recent_rentals = $conn->query("SELECT dt.*, tb.ten_thietbi, nd.ho_ten as ten_kh
         <div class="col-lg-8">
             <div class="card-panel">
                 <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h5 class="fw-black m-0">Biểu đồ tăng trưởng</h5>
+                    <h5 class="fw-bold m-0">Biểu đồ tăng trưởng</h5>
                     <span class="badge bg-primary-subtle text-primary fw-bold">6 Tháng Gần Nhất</span>
                 </div>
                 <div style="height: 350px;"><canvas id="revenueChart"></canvas></div>
@@ -192,19 +165,19 @@ $recent_rentals = $conn->query("SELECT dt.*, tb.ten_thietbi, nd.ho_ten as ten_kh
         </div>
         <div class="col-lg-4">
             <div class="card-panel">
-                <h5 class="fw-black mb-4">Trạng thái kho hàng</h5>
+                <h5 class="fw-bold mb-4">Trạng thái kho hàng</h5>
                 <div style="height: 250px;"><canvas id="categoryChart"></canvas></div>
                 <div class="row g-3 mt-4">
                     <div class="col-6">
                         <div class="p-3 rounded-4 bg-success bg-opacity-10 text-center">
                             <div class="small fw-bold text-success mb-1">Sẵn sàng</div>
-                            <h4 class="fw-black text-success m-0"><?= $totalDevicesAvailable ?></h4>
+                            <h4 class="fw-bold text-success m-0"><?= $totalDevicesAvailable ?></h4>
                         </div>
                     </div>
                     <div class="col-6">
                         <div class="p-3 rounded-4 bg-danger bg-opacity-10 text-center">
                             <div class="small fw-bold text-danger mb-1">Đang thuê</div>
-                            <h4 class="fw-black text-danger m-0"><?= $totalDevicesRented ?></h4>
+                            <h4 class="fw-bold text-danger m-0"><?= $totalDevicesRented ?></h4>
                         </div>
                     </div>
                 </div>
@@ -214,7 +187,7 @@ $recent_rentals = $conn->query("SELECT dt.*, tb.ten_thietbi, nd.ho_ten as ten_kh
 
     <div class="card-panel">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h5 class="fw-black m-0">Hoạt động thuê gần đây</h5>
+            <h5 class="fw-bold m-0">Hoạt động thuê gần đây</h5>
             <a href="manage_donthue.php" class="btn btn-light btn-sm fw-bold rounded-pill px-3">Xem tất cả</a>
         </div>
         <div class="table-responsive">
@@ -246,7 +219,7 @@ $recent_rentals = $conn->query("SELECT dt.*, tb.ten_thietbi, nd.ho_ten as ten_kh
                             $color = ($st == 'Đã duyệt' || $st == 'Hoàn thành') ? 'success' : (($st == 'Đã hủy') ? 'danger' : 'warning');
                             ?>
                             <span class="status-badge bg-<?= $color ?>-subtle text-<?= $color ?>">
-                                <i class="fas fa-circle fs-xs me-1"></i> <?= $st ?>
+                                <?= $st ?>
                             </span>
                         </td>
                     </tr>
@@ -259,7 +232,7 @@ $recent_rentals = $conn->query("SELECT dt.*, tb.ten_thietbi, nd.ho_ten as ten_kh
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-    // 1. Line Chart Styling
+    // 1. Biểu đồ Doanh thu (Line Chart)
     const ctx1 = document.getElementById('revenueChart').getContext('2d');
     const gradient = ctx1.createLinearGradient(0, 0, 0, 400);
     gradient.addColorStop(0, 'rgba(78, 115, 223, 0.4)');
@@ -287,29 +260,31 @@ $recent_rentals = $conn->query("SELECT dt.*, tb.ten_thietbi, nd.ho_ten as ten_kh
             responsive: true, maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
-                y: { grid: { borderDash: [5, 5], drawBorder: false }, ticks: { font: { weight: 'bold' } } },
+                y: { beginAtZero: true, grid: { borderDash: [5, 5], drawBorder: false } },
                 x: { grid: { display: false } }
             }
         }
     });
 
-    // 2. Doughnut Chart Styling
+    // 2. Biểu đồ Trạng thái (Doughnut Chart)
     new Chart(document.getElementById('categoryChart'), {
         type: 'doughnut',
         data: {
             labels: ['Sẵn sàng', 'Đang thuê'],
             datasets: [{
-                data: [<?= $totalDevicesAvailable ?>, <?= $totalDevicesRented ?>],
+                data: [<?= (int)$totalDevicesAvailable ?>, <?= (int)$totalDevicesRented ?>],
                 backgroundColor: ['#1cc88a', '#e74a3b'],
                 hoverOffset: 10,
-                borderWidth: 8,
+                borderWidth: 5,
                 borderColor: '#fff'
             }]
         },
         options: {
             responsive: true, maintainAspectRatio: false,
             cutout: '80%',
-            plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20, font: { weight: 'bold' } } } }
+            plugins: { 
+                legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20, font: { weight: 'bold' } } } 
+            }
         }
     });
 </script>
